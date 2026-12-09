@@ -1,4 +1,5 @@
-﻿name: DevSecOps Pipeline
+﻿@'
+name: DevSecOps Pipeline
 
 on:
   push:
@@ -60,3 +61,18 @@ jobs:
           -Dsonar.organization=vidura13
           -Dsonar.projectKey=vidura13_student-management-api-cloud
           -Dsonar.qualitygate.wait=true
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            --tag student-management:${{ github.sha }} .
+
+      - name: Scan Docker image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: student-management:${{ github.sha }}
+          format: table
+          scanners: vuln
+          severity: CRITICAL
+          exit-code: '1'
+'@ | Set-Content -Path .github\workflows\devsecops.yml -Encoding utf8
