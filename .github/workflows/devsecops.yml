@@ -1,4 +1,4 @@
-﻿@'
+﻿
 name: DevSecOps Pipeline
 
 on:
@@ -75,4 +75,3 @@ jobs:
           scanners: vuln
           severity: CRITICAL
           exit-code: '1'
-'@ | Set-Content -Path .github\workflows\devsecops.yml -Encoding utf8
